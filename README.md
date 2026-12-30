@@ -7,37 +7,6 @@ In this project, I analyzed hospital encounter records from 130 US hospitals (19
 
 After cleaning (`"?"` converted to `NaN`, dropping `weight` [96.86% missing], `payer_code` [39.56% missing], zero-variance `examide`/`citoglipton`, and 3 `Unknown/Invalid` gender rows), the final dataset has **101,763 encounters** across **71,515 unique patients**.
 
-## Folder Structure
-```text
-Healthcare_Analytics/
-├── data/
-│   ├── diabetic_data.csv
-│   └── IDS_mapping.csv
-├── notebooks/
-│   └── healthcare_analysis.ipynb
-├── src/
-│   ├── analysis.py
-│   └── report_generator.py
-├── visualizations/
-│   ├── 01_utilization_by_age_gender.png
-│   ├── 02_top_diagnoses.png
-│   ├── 03_departments_and_treatments.png
-│   ├── 04_length_of_stay_drivers.png
-│   ├── 05_utilization_per_patient_vs_encounter.png
-│   ├── 06_high_risk_segments.png
-│   └── 07_outlier_analysis_boxplots.png
-├── report/
-│   └── Healthcare_Analytics_Report.pdf
-└── README.md
-```
-
-## Tech Stack
-- Python 3
-- pandas, NumPy
-- Matplotlib, Seaborn
-- ReportLab (for generating the PDF report)
-- Jupyter Notebook (`nbformat`, `nbconvert`)
-
 ## Summary of Key Findings
 1. **Highest Utilization Groups:** Patients aged 60-90 make up 64.6% of all encounters, peaking in `[70-80)` (26,066 encounters, 25.6%). Average stay grows with age from 2.55 days (`[0-10)`) to 4.81 days (`[80-90)`), while 30-day readmission peaks in `[20-30)` (14.24%) and `[80-90)` (12.08%). Caucasian (74.8%) and AfricanAmerican (18.9%) patients account for 93.7% of visits; Female patients represent 53.8% of encounters.
 2. **Most Common Conditions:** Circulatory conditions are #1 for both primary diagnosis (`30,436` encounters, 29.9%) and total coded mentions across `diag_1-3` (`92,621`, 30.5%), followed by Respiratory (14.2% primary), Digestive (9.3% primary), and Diabetes (8.6% primary; 12.8% of all coded mentions).
